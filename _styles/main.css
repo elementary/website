@@ -180,11 +180,11 @@ img.inline + div.inline {
   margin-left: 12px;
 }
 
-.read-more button {
+.read-more {
   white-space: nowrap;
 }
 
-.read-more button::after {
+.read-more::after {
   color: inherit;
 
   /* Encoded `→`, see: https://github.com/elementary/website/issues/2851 */
@@ -196,8 +196,8 @@ img.inline + div.inline {
   transition: transform 0.15s ease-in-out;
 }
 
-.read-more button:hover::after,
-.read-more button:focus::after {
+.read-more:hover::after,
+.read-more:focus::after {
   transform: translateX(3px);
 }
 
