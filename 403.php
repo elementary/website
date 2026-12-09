@@ -19,7 +19,7 @@
         <p>You don't have permission to view the requested resource.</p>
     </div>
     <div class="row">
-        <a class="button suggested-action" href="/">Go to Home Page</a>
+        <a class="button suggested-action" href="<?php echo $page['lang-root']; ?>">Go to Home Page</a>
     </div>
 </div>
 

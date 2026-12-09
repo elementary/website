@@ -15,12 +15,12 @@ include $template['alert'];
     <div class="two-thirds">
         <h1>Everything We Do is Open&nbsp;Source</h1>
         <p>The elementary OS platform is itself entirely open source, and it’s built upon a strong foundation of Free &amp; Open Source software. Plus, we actively collaborate within the ecosystem to improve it for everyone.</p>
-        <a class="button suggested-action" href="get-involved#desktop-development">Get Involved</a>
+        <a class="button suggested-action" href="<?php echo $page['lang-root']; ?>get-involved#desktop-development">Get Involved</a>
     </div>
 </div>
 <div class="grid">
     <div class="platform-item full">
-        <a href="get-involved#desktop-development">
+        <a href="<?php echo $page['lang-root']; ?>get-involved#desktop-development">
             <img class="oss-logo" src="images/icons/places/64/distributor-logo.svg" alt="Applications">
             <p class="oss-title">elementary OS Apps</p>
         </a>
@@ -43,7 +43,7 @@ include $template['alert'];
         </div>
     </div>
     <div class="platform-item half">
-        <a href="get-involved#desktop-development">
+        <a href="<?php echo $page['lang-root']; ?>get-involved#desktop-development">
             <img class="oss-logo" src="images/icons/categories/64/preferences-desktop-wallpaper.svg" alt="Desktop Shell">
             <p class="oss-title">Pantheon Desktop Shell</p>
         </a>
@@ -59,7 +59,7 @@ include $template['alert'];
         </div>
     </div>
     <div class="platform-item half">
-        <a href="get-involved#desktop-development">
+        <a href="<?php echo $page['lang-root']; ?>get-involved#desktop-development">
             <img class="oss-logo" src="images/open-source/platform.svg" alt="Platform">
             <p class="oss-title">Pantheon Platform</p>
         </a>

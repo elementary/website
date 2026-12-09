@@ -87,7 +87,7 @@ include $template['alert'];
     <div class="third">
         <h3>Brand Resources</h3>
         <p>View the elementary logos, brand usage guidelines, color palette, and community logo. Plus download the official high-resolution and vector elementary logo assets.</p>
-        <a class="button" href="brand">View Brand Resources</a>
+        <a class="button" href="<?php echo $page['lang-root']; ?>brand">View Brand Resources</a>
     </div>
 
     <div class="third">

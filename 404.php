@@ -19,7 +19,7 @@
         <p>There isn’t anything located here. Check the web address for mispelled words and try again.</p>
     </div>
     <div class="row">
-        <a class="button suggested-action" href="/">Go to Home Page</a>
+        <a class="button suggested-action" href="<?php echo $page['lang-root']; ?>">Go to Home Page</a>
     </div>
 </div>
 
