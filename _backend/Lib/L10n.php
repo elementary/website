@@ -139,6 +139,8 @@ class L10n
 
     protected $lang = 'en';
 
+    protected $route = null;
+
     protected $domain = null;
 
     protected $translations = array();
@@ -153,27 +155,51 @@ class L10n
 
     public function init()
     {
-        global $sitewide, $page; // Global site variables
+        global $page; // Global site variables
 
         if (defined('HTML_I18N')) {
             return;
         }
 
-        // Redirect the user if we are translating the page
-        if ((isset($_GET['lang']) || isset($_COOKIE['language']))
-            && (isset($_GET['lang']) ? $_GET['lang'] : 'en') != $this->lang
-            && $this->lang != 'en') {
-            $url = $sitewide['root'];
-            $url .= $this->lang.$page['path'];
-            $url = '/'.ltrim($url, '/'); // Make sure there is a / at the begining
-            header('Location: '.$url);
-            exit();
+        // Error pages keep their status: no redirects and no cookie
+        if (isset($page['name']) && in_array($page['name'], ['403', '404', '410'], true)) {
+            return;
         }
 
-        // Set cookie if the user has chosen the current language
-        if (isset($_GET['lang'])) {
-            setcookie('language', $this->lang, time() + 60*60*24*30, '/'); // 30 days
+        $route = $this->routeDecision();
+
+        if ($route['vary']) {
+            header('Vary: Accept-Language, Cookie');
         }
+
+        if ($route['cookie'] !== null) {
+            setcookie('language', $route['cookie'], time() + 60*60*24*30, '/'); // 30 days
+        }
+
+        if ($route['status'] !== null) {
+            header('Location: '.$route['location'], true, $route['status']);
+            exit();
+        }
+    }
+
+    /**
+     * Decides the language, redirect and cookie for this request
+     *
+     * @return array See LanguageRoute::decide()
+     */
+    public function routeDecision()
+    {
+        if ($this->route !== null) {
+            return $this->route;
+        }
+
+        if (empty($_SERVER['REQUEST_URI'])) {
+            $this->route = ['lang' => 'en', 'status' => null, 'location' => null, 'cookie' => null, 'vary' => false];
+        } else {
+            $this->route = LanguageRoute::decide($_SERVER['REQUEST_URI'], [$this, 'isLang'], $this->userLang());
+        }
+
+        return $this->route;
     }
 
     public function listLangs()
@@ -295,13 +321,31 @@ class L10n
         $processedId = str_replace(["\r\n", "\n"], " ", $id);
         $processedId = preg_replace('/\s+/', ' ', $processedId);
 
+        // Translations are stored under the English text, whose internal
+        // links have no language prefix
+        $root = $this->linkRoot();
+        $processedId = LanguageRoute::unlocalizeLinks($processedId, $root, $this->lang);
+
         if (isset($this->translations[$domain][$processedId]) &&
             is_string($this->translations[$domain][$processedId]) &&
             ($this->translations[$domain][$processedId] !== "")) {
-            return $this->translations[$domain][$processedId];
+            $translated = $this->translations[$domain][$processedId];
+            return LanguageRoute::localizeLinks($translated, $root, $this->lang, [$this, 'isLang']);
         } else {
             return $string;
         }
+    }
+
+    /**
+     * The website root that internal links start with
+     *
+     * @return string
+     */
+    protected function linkRoot()
+    {
+        global $sitewide;
+
+        return isset($sitewide['root']) ? $sitewide['root'] : '';
     }
 
     /**
@@ -360,56 +404,39 @@ class L10n
 
                         $tag = substr($tag, 0, $attrsStart + 1);
 
-                        // Parse attributes
+                        // Parse attributes, each either name="value" or a
+                        // boolean name (e.g. <input disabled>) in any position
                         $j = 0;
                         while ($j < strlen($attrs)) {
-                            $char = $attrs[$j];
+                            if ($attrs[$j] == ' ') {
+                                $j++;
+                                continue;
+                            }
 
-                            if ($j == 0 || $char == ' ') {
-                                if ($char == ' ') {
-                                    $j++;
-                                }
-
-                                // Extract attribute name and value
-                                $nameEnd = strpos($attrs, '=', $j);
-                                if ($nameEnd === false) {
-                                    // In case the last attribute is a boolean one (without value, e.g. <input disabled>)
-                                    $boolAttrName = substr($attrs, $j);
-                                    if (preg_match('#^[a-zA-Z0-9-]+$#', $boolAttrName)) {
-                                        $valueEnd = $j + strlen($boolAttrName);
-                                        $name = $boolAttrName;
-                                        $value = true;
-                                    } else {
-                                        break;
-                                    }
-                                } else {
-                                    $valueEnd = strpos($attrs, '"', $nameEnd + 2);
-                                    if ($valueEnd === false) {
-                                        break;
-                                    }
-
-                                    $name = substr($attrs, $j, $nameEnd - $j);
-                                    $value = substr($attrs, $nameEnd + 2, $valueEnd - ($nameEnd + 2));
-                                }
-
-                                if ($name == 'data-l10n-id') { // Set translation ID for this tag
-                                    $l10nId = $value;
-                                }
-                                if ($name == 'data-l10n-off') { // Disable translation for this tag
-                                    $l10nDisabled = true;
-                                }
-                                if ($name == 'type' && $value == 'hidden') {
-                                    $l10nDisabled = true;
-                                }
-                                if (in_array($name, $allowedAttrs) && !$l10nDisabled) { // Translate attribute
-                                    $tag .= ' '.$name.'="'.$translate($value, $this->domain, $value).'"';
-                                } else {
-                                    $tag .= ' '.substr($attrs, $j, $valueEnd - $j + 1);
-                                }
-                                $j = $valueEnd + 1;
-                            } else {
+                            if (!preg_match('#\G([a-zA-Z0-9:_-]+)(?:="([^"]*)")?(?=\s|/|$)#', $attrs, $match, 0, $j)) {
+                                // Something we can't parse, so keep the rest as it is
                                 break;
                             }
+
+                            $name = $match[1];
+                            $value = isset($match[2]) ? $match[2] : true;
+
+                            if ($name == 'data-l10n-id') { // Set translation ID for this tag
+                                $l10nId = $value;
+                            }
+                            if ($name == 'data-l10n-off') { // Disable translation for this tag
+                                $l10nDisabled = true;
+                            }
+                            if ($name == 'type' && $value == 'hidden') {
+                                $l10nDisabled = true;
+                            }
+                            if (in_array($name, $allowedAttrs) && is_string($value) && !$l10nDisabled) {
+                                // Translate attribute
+                                $tag .= ' '.$name.'="'.$translate($value, $this->domain, $value).'"';
+                            } else {
+                                $tag .= ' '.$match[0];
+                            }
+                            $j += strlen($match[0]);
                         }
                         if ($j < strlen($attrs)) { // Broke inside the loop, append the remaining chars
                             $tag .= substr($attrs, $j);
@@ -516,11 +543,7 @@ class L10n
 
     public function getPageLang()
     {
-        if (isset($_GET['lang'])) {
-            $lang = $_GET['lang'];
-        } else {
-            $lang = $this->userLang();
-        }
+        $lang = $this->routeDecision()['lang'];
         if (!$this->isLang($lang)) {
             $lang = 'en';
         }

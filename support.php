@@ -130,13 +130,13 @@ include $template['alert'];
 <div class="row">
   <h2>Guides &amp; Documentation</h2>
 
-  <a class="column third" href="/docs/installation">
+  <a class="column third" href="<?php echo $page['lang-root']; ?>docs/installation">
     <i class="fa fa-download"></i>
     <h3>Installation</h3>
     <p>Get help installing elementary OS with our step-by-step guide.</p>
   </a>
 
-  <a class="column third" href="/docs/learning-the-basics">
+  <a class="column third" href="<?php echo $page['lang-root']; ?>docs/learning-the-basics">
     <i class="fa fa-book"></i>
     <h3>Learning the Basics</h3>
     <p>Walk through the desktop, multi-tasking, keyboard shortcuts and more.</p>

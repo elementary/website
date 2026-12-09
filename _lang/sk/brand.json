@@ -124,7 +124,7 @@
     "Modify the <code>DISTRIB_DESCRIPTION</code> line in the file <code>/etc/lsb-release</code> to exclude our trademarks.": "Upravte riadok <code>DISTRIB_DESCRIPTION</code> v súbore <code>/etc/lsb-release</code> a odstráňte naše ochranné známky.",
     "Replace the iconography such that the icon <code>distributor-logo</code> present in <code>/usr/share/icons/elementary/places/</code> in each of the provided sizes does not appear in the OS.": "Nahraďte ikonografiu tak, aby sa ikona <code>distributor-logo</code> nachádzajúca sa v <code>/usr/share/icons/elementary/places/</code> neobjavovala v OS v žiadnej z dodaných veľkostí.",
     "Remove or replace the packages <code>plymouth-theme-elementary</code> and <code>plymouth-theme-elementary-text</code>.": "Odstráňte alebo nahraďte balíky <code>plymouth-theme-elementary</code> a <code>plymouth-theme-elementary-text</code>.",
-    "For more information about OEMs and hardware distributors, see our <a href=\"oem\">information for OEMs</a>.": "Viac informácií o výrobcoch a distribútoroch hardvéru nájdete v sekcii <a href=\"oem\">informácie pre výrobcov</a>.",
+    "For more information about OEMs and hardware distributors, see our <a href=\"/oem\">information for OEMs</a>.": "Viac informácií o výrobcoch a distribútoroch hardvéru nájdete v sekcii <a href=\"/oem\">informácie pre výrobcov</a>.",
     "Merchandise": "Reklamné produkty",
     "We do not authorize our branding (including our name or brand marks) to be used on third-party merchandise without explicit written approval.": "Nedovoľujeme používanie našej značky (vrátane nášho mena alebo značenia) na reklamných produktoch tretích strán bez výslovného písomného súhlasu.",
     "Assets &amp; More Info": "Dodatočné materiály a ďalšie informácie",

@@ -88,6 +88,9 @@ if (is_readable($Request['Directory']) ||
             return str_replace($match[1], $scriptsManifest[$match[1]], $match[0]);
         }, $Content);
 
+        // Markdown can't use lang-root, so give its internal links the page's language
+        $Content = \App\Lib\LanguageRoute::localizeLinks($Content, $sitewide['root'], $page['lang'], [$l10n, 'isLang']);
+
         $Content = $l10n->translateHtml($Content);
         echo $Content;
 

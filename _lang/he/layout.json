@@ -1,16 +1,22 @@
 {
-    "A fast and open replacement for Windows and macOS &sdot; elementary OS": "חלופה מהירה ופתוחה ל־Windows ול־macOS‏ &sdot; elementary OS",
     "Support": "תמיכה",
     "Developer": "Developer",
     "Get Involved": "לקחת חלק",
     "Store": "חנות",
+    "Blog": "",
+    "<strong>JavaScript is required</strong> for parts of this site, like downloading elementary OS and some interactive components.": "",
     "This is a development site.": "זה הוא אתר פיתוח.",
-    "You are viewing a development version of our site. Some pages here may not work or act as you expect. If you got here by accident please go to <a href=\"http://elementary.io\">elementary.io</a>, our actual website address.": "זו היא גרסת הפיתוח של האתר שלך. יתכן שחלק מהעמודים לא יעבדו כצפוי. אם הגעת לכאן בטעות, נא לגשת לכתובת <a href=\"http://elementary.io\">elementary.io</a>, שזאת כתובת האתר שלנו למעשה.",
-    "Copyright &copy; 2017 elementary LLC.": "Copyright © 2017 elementary LLC.",
+    "You are viewing a development version of our site. Some pages here may not work or act as you expect. If you got here by accident please go to <a href=\"https://elementary.io\">elementary.io</a>, our actual website address.": "",
     "Language": "שפה",
     "Change Site Language": "שנה את שפת האתר",
+    "Press": "",
     "Brand": "מותג",
-    "Privacy Policy": "מדיניות פרטיות",
+    "OEMs": "",
+    "Privacy": "",
     "Team": "Team",
-    "Open Source": "קוד פתוח"
+    "Open Source": "קוד פתוח",
+    "The elementary OS website is built on modern web technologies your browser doesn&rsquo;t support.": "",
+    "This version of Internet Explorer is out of date and may contain bugs or security vulnerabilities. Please <a href=\"http://browsehappy.com/\">upgrade</a> to edge or an alternative web browser.": "",
+    "Dismiss": "",
+    "Learn More": ""
 }

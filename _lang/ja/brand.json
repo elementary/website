@@ -124,7 +124,7 @@
     "Modify the <code>DISTRIB_DESCRIPTION</code> line in the file <code>/etc/lsb-release</code> to exclude our trademarks.": "商標を除外するために <code>/etc/lsb-release</code> ファイルの <code>DISTRIB_DESCRIPTION</code> 行を変更します。",
     "Replace the iconography such that the icon <code>distributor-logo</code> present in <code>/usr/share/icons/elementary/places/</code> in each of the provided sizes does not appear in the OS.": "<code>/usr/share/icons/elementary/places/</code> に各サイズ別で提供されるアイコン <code>distributor-logo</code> が OS 内で出現しないように置き換えます。",
     "Remove or replace the packages <code>plymouth-theme-elementary</code> and <code>plymouth-theme-elementary-text</code>.": "<code>plymouth-theme-elementary</code> パッケージと <code>plymouth-theme-elementary-text</code> パッケージを、削除または置き換えします。",
-    "For more information about OEMs and hardware distributors, see our <a href=\"oem\">information for OEMs</a>.": "OEM とハードウェア会社に関する詳細な情報は、弊社の <a href=\"oem\">OME 向け情報</a>をご覧ください。",
+    "For more information about OEMs and hardware distributors, see our <a href=\"/oem\">information for OEMs</a>.": "OEM とハードウェア会社に関する詳細な情報は、弊社の <a href=\"/oem\">OME 向け情報</a>をご覧ください。",
     "Merchandise": "商用利用",
     "We do not authorize our branding (including our name or brand marks) to be used on third-party merchandise without explicit written approval.": "サードパーティに対して、書面での許諾なく弊社のブランド (名称およびマークを含む) の商用利用を許可することはありません。",
     "Assets &amp; More Info": "資産と詳細情報",

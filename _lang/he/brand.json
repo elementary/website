@@ -124,7 +124,7 @@
     "Modify the <code>DISTRIB_DESCRIPTION</code> line in the file <code>/etc/lsb-release</code> to exclude our trademarks.": "עליך לשנות את השורה <code>DISTRIB_DESCRIPTION</code> בקובץ <code>/etc/lsb-release</code> כדי להסיר את סימני המסחר שלנו.",
     "Replace the iconography such that the icon <code>distributor-logo</code> present in <code>/usr/share/icons/elementary/places/</code> in each of the provided sizes does not appear in the OS.": "להחליף את הסמלים כגון הסמל <code>distributor-logo</code> שנמצא תחת <code>/usr/share/icons/elementary/places/</code> בכל הגדלים כדי שאלו לא יופיעו בהפצה.",
     "Remove or replace the packages <code>plymouth-theme-elementary</code> and <code>plymouth-theme-elementary-text</code>.": "להסיר או להחליף את החבילות <code>plymouth-theme-elementary</code> ו־<code>plymouth-theme-elementary-text</code>.",
-    "For more information about OEMs and hardware distributors, see our <a href=\"oem\">information for OEMs</a>.": "למידע נוסף על ספקי ומפיצי חומרה, ניתן לגשת אל <a href=\"oem\">המידע לספקי חומרה</a> שלנו.",
+    "For more information about OEMs and hardware distributors, see our <a href=\"/oem\">information for OEMs</a>.": "למידע נוסף על ספקי ומפיצי חומרה, ניתן לגשת אל <a href=\"/oem\">המידע לספקי חומרה</a> שלנו.",
     "Merchandise": "סחורה",
     "We do not authorize our branding (including our name or brand marks) to be used on third-party merchandise without explicit written approval.": "איננו מרשים להשתמש במיתוג (כולל סימני השם או המותג) שלנו על מוצרי צד־שלישי ללא אישור מפורש מצדנו בכתב.",
     "Assets &amp; More Info": "נכסים ומידע נוסף",

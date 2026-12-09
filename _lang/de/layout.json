@@ -1,16 +1,22 @@
 {
-    "A fast and open replacement for Windows and macOS &sdot; elementary OS": "Eine schnelle und offene Alternative zu Windows und macOS &sdot; elementary OS",
     "Support": "Hilfe",
     "Developer": "Entwickler",
     "Get Involved": "Mitmachen",
     "Store": "Store",
+    "Blog": "",
+    "<strong>JavaScript is required</strong> for parts of this site, like downloading elementary OS and some interactive components.": "",
     "This is a development site.": "Dies ist eine Entwicklerseite.",
-    "You are viewing a development version of our site. Some pages here may not work or act as you expect. If you got here by accident please go to <a href=\"http://elementary.io\">elementary.io</a>, our actual website address.": "Sie sehen eine Entwicklungsversion unserer Website. Einige Seiten hier funktionieren oder verhalten sich möglicherweise nicht so, wie Sie es erwarten. Wenn Sie zufällig hierher gekommen sind, gehen Sie bitte zu <a href=\"http://elementary.io\">elementary.io</a>, unserer aktuellen Website-Adresse.",
-    "Copyright &copy; 2017 elementary LLC.": "Copyright &copy; %{year} elementary LLC.",
+    "You are viewing a development version of our site. Some pages here may not work or act as you expect. If you got here by accident please go to <a href=\"https://elementary.io\">elementary.io</a>, our actual website address.": "",
     "Language": "Sprache",
     "Change Site Language": "Sprache der Seite ändern",
+    "Press": "",
     "Brand": "Markenzeichen",
-    "Privacy Policy": "Datenschutzrichtlinie",
+    "OEMs": "",
+    "Privacy": "",
     "Team": "Team",
-    "Open Source": "Open Source"
+    "Open Source": "Open Source",
+    "The elementary OS website is built on modern web technologies your browser doesn&rsquo;t support.": "",
+    "This version of Internet Explorer is out of date and may contain bugs or security vulnerabilities. Please <a href=\"http://browsehappy.com/\">upgrade</a> to edge or an alternative web browser.": "",
+    "Dismiss": "",
+    "Learn More": ""
 }

@@ -124,7 +124,7 @@
     "Modify the <code>DISTRIB_DESCRIPTION</code> line in the file <code>/etc/lsb-release</code> to exclude our trademarks.": "قم بتعديل السطر <code>DISTRIB_DESCRIPTION</code> في الملف <code>/etc/lsb-release</code> لاستبعاد علاماتنا التجارية.",
     "Replace the iconography such that the icon <code>distributor-logo</code> present in <code>/usr/share/icons/elementary/places/</code> in each of the provided sizes does not appear in the OS.": "استبدل الأيقونات مثل ال <code>distributor-logo</code> الموجود في <code>/usr/share/icons/elementary/places/</code> في كل واحدة من الأحجام الموجودة بحيث لا تظهر أي واحدة منهم في نظام التشغيل.",
     "Remove or replace the packages <code>plymouth-theme-elementary</code> and <code>plymouth-theme-elementary-text</code>.": "قم بإزالة أو استبدال الحزم <code>plymouth-theme-elementary</code> و<code>plymouth-theme-elementary-text</code>.",
-    "For more information about OEMs and hardware distributors, see our <a href=\"oem\">information for OEMs</a>.": "لمزيد من المعلومات عن صانعي المعدات (OEMs) وموزعي العتاد، انظر إلى صفحة <a href=\"oem\">معلومات لصانعي المعدات (OEMs)</a> الخاصة بنا.",
+    "For more information about OEMs and hardware distributors, see our <a href=\"/oem\">information for OEMs</a>.": "لمزيد من المعلومات عن صانعي المعدات (OEMs) وموزعي العتاد، انظر إلى صفحة <a href=\"/oem\">معلومات لصانعي المعدات (OEMs)</a> الخاصة بنا.",
     "Merchandise": "السلع التسويقية",
     "We do not authorize our branding (including our name or brand marks) to be used on third-party merchandise without explicit written approval.": "نحن لا نسمح باستخدام علاماتنا التجارية (ويشمل ذلك اسمنا وشعاراتنا) على السلع التسويقية الخاصة بالأطراف الثالثة دون إذن خطي صريح.",
     "Assets &amp; More Info": "الملفات ومعلومات إضافية",

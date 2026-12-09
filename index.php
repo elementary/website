@@ -123,7 +123,7 @@ include $template['alert'];
               </form>
               <p class="small-label">
                 <span data-l10n-off="1">elementary OS <?php echo $config['release_version'] . ' ' . $config['release_title']; ?> (<?php echo $config['release_size']; ?>)</span><br>
-                <a href="docs/installation#recommended-system-specifications" target="_blank" rel="noopener">Recommended System Specs</a> |
+                <a href="<?php echo $page['lang-root']; ?>docs/installation#recommended-system-specifications" target="_blank" rel="noopener">Recommended System Specs</a> |
                 <a href="<?php echo $config['release_faq'] ?>" target="_blank" rel="noopener">FAQ</a>
               </p>
             </div>
@@ -161,7 +161,7 @@ include $template['alert'];
           <div class="buttons">
             <a href="https://appcenter.elementary.io" target="_blank" rel="noopener" class="button flat">Discover AppCenter Apps</a>
             <a href="https://blog.elementary.io/tags#appcenter-spotlight" target="_blank" rel="noopener" class="button flat">Read AppCenter Spotlight</a>
-            <a href="developer" class="button flat">Become a Developer</a>
+            <a href="<?php echo $page['lang-root']; ?>developer" class="button flat">Become a Developer</a>
           </div>
         </div>
       </div>
@@ -377,7 +377,7 @@ include $template['alert'];
         <div class="two-thirds">
           <h1>Everything We Do is Open Source</h1>
           <p>Our platform itself is entirely open source, and it’s built upon a strong foundation of Free &amp; Open Source software (like GNU/Linux). Plus, we actively collaborate within the ecosystem to improve it for everyone.</p>
-          <a class="read-more" href="/open-source">Explore Our Stack</a>
+          <a class="read-more" href="<?php echo $page['lang-root']; ?>open-source">Explore Our Stack</a>
         </div>
       </div>
       <div class="grid">
@@ -389,7 +389,7 @@ include $template['alert'];
         <div class="half">
           <h2>Built for Developers</h2>
           <p>Whether your app could benefit from a new system feature or API or you’re curious as to how an existing feature or design pattern was built, you have complete access to our source code. Copy it, learn from it, remix it, modify it, and redistribute it.</p>
-          <a class="read-more" href="get-involved#desktop-development">Get Involved</a>
+          <a class="read-more" href="<?php echo $page['lang-root']; ?>get-involved#desktop-development">Get Involved</a>
         </div>
       </div>
     </section>
@@ -407,7 +407,7 @@ include $template['alert'];
         <div class="two-thirds">
           <h1>Privacy-respecting. Through and through.</h1>
           <p>Your data always belongs to you, and only you. We don’t make advertising deals or collect sensitive personal data. We’re funded directly by our users paying what they want for elementary OS and apps on AppCenter. And that’s how it should be.</p>
-          <a class="read-more" href="privacy">Our Privacy Policy</a>
+          <a class="read-more" href="<?php echo $page['lang-root']; ?>privacy">Our Privacy Policy</a>
         </div>
       </div>
       <div class="grid">
@@ -475,7 +475,7 @@ include $template['alert'];
       <div class="content-area">
         <h2 id="download-modal-title" class="dialog-title">Choose a Download</h2>
         <p>Download the install media for your computer's processor by direct download or by magnet link</p>
-        <p>For help and more info, see the <a class="read-more" href="docs/installation" target="_blank" rel="noopener">installation guide</a></p>
+        <p>For help and more info, see the <a class="read-more" href="<?php echo $page['lang-root']; ?>docs/installation" target="_blank" rel="noopener">installation guide</a></p>
         <div class="dialog-option">
           <div class="dialog-option-description">
             <h3 class="dialog-option-title">ARM® 64-bit</h3>
