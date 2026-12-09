@@ -8,7 +8,7 @@
   "description": "The elementary.io Website http://elementary.io",
   "dependencies": {
     "cssnano": "^10.0.1",
-    "glob": "^14.0.7",
+    "glob": "^15.0.0",
     "gulp": "^5.0.0",
     "gulp-cached": "^1.1.1",
     "gulp-changed": "^5.0.4",
