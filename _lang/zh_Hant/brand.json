@@ -124,7 +124,7 @@
     "Modify the <code>DISTRIB_DESCRIPTION</code> line in the file <code>/etc/lsb-release</code> to exclude our trademarks.": "修改 <code>/etc/lsb-release</code> 檔案中的 <code>DISTRIB_DESCRIPTION</code> 行來移除我們的商標。",
     "Replace the iconography such that the icon <code>distributor-logo</code> present in <code>/usr/share/icons/elementary/places/</code> in each of the provided sizes does not appear in the OS.": "在圖示主題中把位於 <code>/usr/share/icons/elementary/places/</code> 各個大小的 <code>distributor-logo</code> 圖示替換掉，確保它不會出現在作業系統中。",
     "Remove or replace the packages <code>plymouth-theme-elementary</code> and <code>plymouth-theme-elementary-text</code>.": "移除或替換掉 <code>plymouth-theme-elementary</code> 和 <code>plymouth-theme-elementary-text</code> 套件。",
-    "For more information about OEMs and hardware distributors, see our <a href=\"oem\">information for OEMs</a>.": "關於 OEM 與硬體發行商的更多資訊請見我們的 <a href=\"oem\">OEM 用資訊</a>說明。",
+    "For more information about OEMs and hardware distributors, see our <a href=\"/oem\">information for OEMs</a>.": "關於 OEM 與硬體發行商的更多資訊請見我們的 <a href=\"/oem\">OEM 用資訊</a>說明。",
     "Merchandise": "小物",
     "We do not authorize our branding (including our name or brand marks) to be used on third-party merchandise without explicit written approval.": "我們不准許我們的品牌（包含名稱和品牌標誌）用在第三方的小物，除非我們有提供明確寫出的書面許可。",
     "Assets &amp; More Info": "資源與更多資訊",

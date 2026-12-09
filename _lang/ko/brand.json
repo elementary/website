@@ -124,7 +124,7 @@
     "Modify the <code>DISTRIB_DESCRIPTION</code> line in the file <code>/etc/lsb-release</code> to exclude our trademarks.": "수정은 <code>DISTRIB_DESCRIPTION</code> 파일의 <code>/etc/lsb-release</code>에서 우리 상표를 빼내면 됩니다.",
     "Replace the iconography such that the icon <code>distributor-logo</code> present in <code>/usr/share/icons/elementary/places/</code> in each of the provided sizes does not appear in the OS.": "아이콘 체계와 아이콘은 <code>distributor-logo</code> 에서 바꾸며 <code>/usr/share/icons/elementary/places/</code> 에 제공된 각각의 크기는 OS에는 나타나지 않습니다.",
     "Remove or replace the packages <code>plymouth-theme-elementary</code> and <code>plymouth-theme-elementary-text</code>.": "",
-    "For more information about OEMs and hardware distributors, see our <a href=\"oem\">information for OEMs</a>.": "",
+    "For more information about OEMs and hardware distributors, see our <a href=\"/oem\">information for OEMs</a>.": "",
     "Merchandise": "상품",
     "We do not authorize our branding (including our name or brand marks) to be used on third-party merchandise without explicit written approval.": "",
     "Assets &amp; More Info": "자산 & 추가 정보",
