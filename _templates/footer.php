@@ -2,7 +2,7 @@
         </div>
         <footer>
             <div>
-                <p>
+                <p data-l10n-off>
                     Copyright &copy; <?php echo date('Y'); ?> <?php echo $sitewide['author']; ?>
                 </p>
                 <div class="popover">
