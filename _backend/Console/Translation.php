@@ -119,7 +119,11 @@ foreach ($pages as $page) {
     }
 
     try {
-        $translations = `"$phpBinary" "$extractScript" --page "$page"`;
+        $translations = shell_exec(
+            escapeshellarg($phpBinary) . ' '
+            . escapeshellarg($extractScript)
+            . ' --page ' . escapeshellarg($page)
+        );
         $strings = json_decode($translations);
     } catch (\Exception $e) {
         $cli->error("Unable to extract text for '$page'");
