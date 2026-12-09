@@ -54,10 +54,6 @@ $l10n->beginHtmlTranslation();
         <meta name="description" content="<?php echo !empty($page['description']) ? $page['description'] : $sitewide['description']; ?>">
         <meta name="author"      content="<?php echo !empty($page['author']) ? $page['author'] : $sitewide['author']; ?>">
 
-        <?php if (!empty($page['theme-color'])) { ?>
-        <meta name="theme-color" content="<?php echo $page['theme-color']; ?>">
-        <?php } ?>
-
         <meta name="twitter:card"        content="summary_large_image">
         <meta name="twitter:site"        content="@elementary">
         <meta name="twitter:creator"     content="@elementary">
@@ -71,7 +67,6 @@ $l10n->beginHtmlTranslation();
         <meta itemprop="image"       content="<?php echo !empty($page['image']) ? $page['image'] : $sitewide['image']; ?>" />
 
         <meta name="apple-mobile-web-app-title" content="elementary">
-        <link rel="manifest" href="/manifest.json">
 
         <title data-l10n-off><?php echo !empty($page['title']) ? $page['title'] : $sitewide['title']; ?></title>
 

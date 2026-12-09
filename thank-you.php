@@ -3,7 +3,6 @@ require_once __DIR__.'/_backend/preload.php';
 
 $page['title'] = 'Thank You for Downloading elementary OS';
 
-
 include $template['header'];
 include $template['alert'];
 ?>

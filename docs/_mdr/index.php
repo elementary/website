@@ -66,8 +66,6 @@ if (is_readable($Request['Directory']) ||
             'styles/docs.css'
         );
 
-
-
         include $Templates['Header'];
         echo '<div class="row docs">';
         include $Templates['Alert'];

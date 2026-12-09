@@ -3,7 +3,6 @@ require_once __DIR__.'/_backend/preload.php';
 
 $page['title'] = 'Get Involved with elementary OS';
 
-
 $page['styles'] = array(
     'https://fonts.googleapis.com/css?family=Marck+Script',
     'styles/get-involved.css'

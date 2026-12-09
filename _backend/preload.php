@@ -10,7 +10,6 @@ $sitewide['author'] = 'elementary, Inc.';
 $sitewide['description'] = 'Thoughtful, capable, and ethical computing';
 $sitewide['image'] = 'https://elementary.io/images/preview.png';
 
-
 // Autodetect website root path
 $serverRoot = $_SERVER['DOCUMENT_ROOT'];
 $websiteRoot = dirname(__DIR__);
