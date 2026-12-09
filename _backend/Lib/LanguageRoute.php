@@ -104,6 +104,69 @@ class LanguageRoute
     }
 
     /**
+     * Removes a language's prefix from the internal links in some HTML, so it
+     * matches the English source text that translations are stored under
+     *
+     * @param  string $html The HTML, e.g. a translatable sentence
+     * @param  string $root The website root, ending with /
+     * @param  string $lang The language code to remove
+     * @return string
+     */
+    public static function unlocalizeLinks($html, $root, $lang)
+    {
+        if (!self::hasLinks($html, $root, $lang)) {
+            return $html;
+        }
+
+        return str_replace('href="' . $root . $lang . '/', 'href="' . $root, $html);
+    }
+
+    /**
+     * Adds a language's prefix to the internal links in some HTML, so they
+     * lead to the page in that language without a redirect
+     *
+     * @param  string   $html   The HTML, e.g. a translated sentence
+     * @param  string   $root   The website root, ending with /
+     * @param  string   $lang   The language code to add
+     * @param  callable $isLang Returns whether a code is an available language
+     * @return string
+     */
+    public static function localizeLinks($html, $root, $lang, callable $isLang)
+    {
+        if (!self::hasLinks($html, $root, $lang)) {
+            return $html;
+        }
+
+        // Not //host or /\host, which browsers treat as another site
+        $pattern = '#href="' . preg_quote($root, '#') . '(?![/\\\\])([^"]*)"#';
+
+        return preg_replace_callback($pattern, function ($matches) use ($root, $lang, $isLang) {
+            // Keep links that already name a language
+            $first = explode('/', $matches[1], 2);
+            if (count($first) === 2 && $isLang($first[0])) {
+                return $matches[0];
+            }
+
+            return 'href="' . $root . $lang . '/' . $matches[1] . '"';
+        }, $html);
+    }
+
+    /**
+     * Whether some HTML may have internal links worth rewriting
+     *
+     * @param  string $html The HTML
+     * @param  string $root The website root, ending with /
+     * @param  string $lang The language code
+     * @return bool
+     */
+    private static function hasLinks($html, $root, $lang)
+    {
+        return $lang !== 'en'
+            && substr($root, -1) === '/'
+            && strpos($html, 'href="' . $root) !== false;
+    }
+
+    /**
      * Builds the absolute URL of a page in a language
      *
      * @param  string $lang The language code

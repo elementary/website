@@ -60,6 +60,43 @@ check('unroutable user language served as English', LanguageRoute::decide('/supp
 check('url en', LanguageRoute::url('en', '/support'), 'https://elementary.io/support');
 check('url fr', LanguageRoute::url('fr', '/'), 'https://elementary.io/fr/');
 
+// Internal links in translatable text
+$un = fn($html, $lang = 'de', $root = '/') => LanguageRoute::unlocalizeLinks($html, $root, $lang);
+$lo = fn($html, $lang = 'de', $root = '/') => LanguageRoute::localizeLinks($html, $root, $lang, $isLang);
+
+check('unlocalize', $un('See <a href="/de/team">the team</a>.'), 'See <a href="/team">the team</a>.');
+check('unlocalize home', $un('<a href="/de/">home</a>'), '<a href="/">home</a>');
+check('unlocalize every link', $un('<a href="/de/a">a</a> <a href="/de/b">b</a>'), '<a href="/a">a</a> <a href="/b">b</a>');
+check('unlocalize other language kept', $un('<a href="/fr/team">x</a>'), '<a href="/fr/team">x</a>');
+check('unlocalize english untouched', $un('<a href="/en/team">x</a>', 'en'), '<a href="/en/team">x</a>');
+check('unlocalize subdirectory root', $un('<a href="/site/de/team">x</a>', 'de', '/site/'), '<a href="/site/team">x</a>');
+check('unlocalize no root untouched', $un('<a href="de/team">x</a>', 'de', ''), '<a href="de/team">x</a>');
+
+check('localize', $lo('Siehe <a href="/team">das Team</a>.'), 'Siehe <a href="/de/team">das Team</a>.');
+check('localize home', $lo('<a href="/">x</a>'), '<a href="/de/">x</a>');
+check('localize anchor', $lo('<a href="/docs/installation#installation">x</a>'), '<a href="/de/docs/installation#installation">x</a>');
+check('localize every link', $lo('<a href="/a">a</a> <a href="/b">b</a>'), '<a href="/de/a">a</a> <a href="/de/b">b</a>');
+check('localize keeps prefixed', $lo('<a href="/fr/team">x</a>'), '<a href="/fr/team">x</a>');
+check('localize keeps own prefix', $lo('<a href="/de/team">x</a>'), '<a href="/de/team">x</a>');
+check('localize non-language segment', $lo('<a href="/js/x">x</a>'), '<a href="/de/js/x">x</a>');
+check('localize protocol-relative untouched', $lo('<a href="//example.com/">x</a>'), '<a href="//example.com/">x</a>');
+check('localize backslash untouched', $lo('<a href="/\\example.com/">x</a>'), '<a href="/\\example.com/">x</a>');
+check('localize external untouched', $lo('<a href="https://example.com/team">x</a>'), '<a href="https://example.com/team">x</a>');
+check('localize relative untouched', $lo('<a href="oem">x</a> <a href="#faq">y</a> <a href="mailto:a@b.c">z</a>'), '<a href="oem">x</a> <a href="#faq">y</a> <a href="mailto:a@b.c">z</a>');
+check('localize english untouched', $lo('<a href="/team">x</a>', 'en'), '<a href="/team">x</a>');
+check('localize subdirectory root', $lo('<a href="/site/team">x</a> <a href="/other">y</a>', 'de', '/site/'), '<a href="/site/de/team">x</a> <a href="/other">y</a>');
+check('localize region code', $lo('<a href="/team">x</a>', 'pt_BR'), '<a href="/pt_BR/team">x</a>');
+
+// Translating a sentence on a German page
+$sitewide = ['root' => '/'];
+$l10n = new \App\Lib\L10n('de');
+(new ReflectionProperty($l10n, 'translations'))->setValue($l10n, ['test' => [
+    'See <a href="/team">the team</a>.' => 'Siehe <a href="/team">das Team</a>.',
+]]);
+check('translate finds prefixed link', $l10n->translate('See <a href="/de/team">the team</a>.', 'test'), 'Siehe <a href="/de/team">das Team</a>.');
+check('translate finds unprefixed link', $l10n->translate('See <a href="/team">the team</a>.', 'test'), 'Siehe <a href="/de/team">das Team</a>.');
+check('translate fallback untouched', $l10n->translate('Missing <a href="/de/x">x</a>', 'test'), 'Missing <a href="/de/x">x</a>');
+
 if ($failures > 0) {
     echo $failures . " check(s) failed\n";
     exit(1);

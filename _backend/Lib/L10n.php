@@ -321,13 +321,31 @@ class L10n
         $processedId = str_replace(["\r\n", "\n"], " ", $id);
         $processedId = preg_replace('/\s+/', ' ', $processedId);
 
+        // Translations are stored under the English text, whose internal
+        // links have no language prefix
+        $root = $this->linkRoot();
+        $processedId = LanguageRoute::unlocalizeLinks($processedId, $root, $this->lang);
+
         if (isset($this->translations[$domain][$processedId]) &&
             is_string($this->translations[$domain][$processedId]) &&
             ($this->translations[$domain][$processedId] !== "")) {
-            return $this->translations[$domain][$processedId];
+            $translated = $this->translations[$domain][$processedId];
+            return LanguageRoute::localizeLinks($translated, $root, $this->lang, [$this, 'isLang']);
         } else {
             return $string;
         }
+    }
+
+    /**
+     * The website root that internal links start with
+     *
+     * @return string
+     */
+    protected function linkRoot()
+    {
+        global $sitewide;
+
+        return isset($sitewide['root']) ? $sitewide['root'] : '';
     }
 
     /**
