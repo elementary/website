@@ -35,6 +35,8 @@ jobs:
             command: php ./_tests/translations.php
           - label: Language routing
             command: php ./_tests/language-routing.php
+          - label: HTML translation
+            command: php ./_tests/html-translation.php
 
     steps:
       - name: Checkout

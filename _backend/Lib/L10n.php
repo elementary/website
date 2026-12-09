@@ -404,56 +404,39 @@ class L10n
 
                         $tag = substr($tag, 0, $attrsStart + 1);
 
-                        // Parse attributes
+                        // Parse attributes, each either name="value" or a
+                        // boolean name (e.g. <input disabled>) in any position
                         $j = 0;
                         while ($j < strlen($attrs)) {
-                            $char = $attrs[$j];
+                            if ($attrs[$j] == ' ') {
+                                $j++;
+                                continue;
+                            }
 
-                            if ($j == 0 || $char == ' ') {
-                                if ($char == ' ') {
-                                    $j++;
-                                }
-
-                                // Extract attribute name and value
-                                $nameEnd = strpos($attrs, '=', $j);
-                                if ($nameEnd === false) {
-                                    // In case the last attribute is a boolean one (without value, e.g. <input disabled>)
-                                    $boolAttrName = substr($attrs, $j);
-                                    if (preg_match('#^[a-zA-Z0-9-]+$#', $boolAttrName)) {
-                                        $valueEnd = $j + strlen($boolAttrName);
-                                        $name = $boolAttrName;
-                                        $value = true;
-                                    } else {
-                                        break;
-                                    }
-                                } else {
-                                    $valueEnd = strpos($attrs, '"', $nameEnd + 2);
-                                    if ($valueEnd === false) {
-                                        break;
-                                    }
-
-                                    $name = substr($attrs, $j, $nameEnd - $j);
-                                    $value = substr($attrs, $nameEnd + 2, $valueEnd - ($nameEnd + 2));
-                                }
-
-                                if ($name == 'data-l10n-id') { // Set translation ID for this tag
-                                    $l10nId = $value;
-                                }
-                                if ($name == 'data-l10n-off') { // Disable translation for this tag
-                                    $l10nDisabled = true;
-                                }
-                                if ($name == 'type' && $value == 'hidden') {
-                                    $l10nDisabled = true;
-                                }
-                                if (in_array($name, $allowedAttrs) && !$l10nDisabled) { // Translate attribute
-                                    $tag .= ' '.$name.'="'.$translate($value, $this->domain, $value).'"';
-                                } else {
-                                    $tag .= ' '.substr($attrs, $j, $valueEnd - $j + 1);
-                                }
-                                $j = $valueEnd + 1;
-                            } else {
+                            if (!preg_match('#\G([a-zA-Z0-9:_-]+)(?:="([^"]*)")?(?=\s|/|$)#', $attrs, $match, 0, $j)) {
+                                // Something we can't parse, so keep the rest as it is
                                 break;
                             }
+
+                            $name = $match[1];
+                            $value = isset($match[2]) ? $match[2] : true;
+
+                            if ($name == 'data-l10n-id') { // Set translation ID for this tag
+                                $l10nId = $value;
+                            }
+                            if ($name == 'data-l10n-off') { // Disable translation for this tag
+                                $l10nDisabled = true;
+                            }
+                            if ($name == 'type' && $value == 'hidden') {
+                                $l10nDisabled = true;
+                            }
+                            if (in_array($name, $allowedAttrs) && is_string($value) && !$l10nDisabled) {
+                                // Translate attribute
+                                $tag .= ' '.$name.'="'.$translate($value, $this->domain, $value).'"';
+                            } else {
+                                $tag .= ' '.$match[0];
+                            }
+                            $j += strlen($match[0]);
                         }
                         if ($j < strlen($attrs)) { // Broke inside the loop, append the remaining chars
                             $tag .= substr($attrs, $j);
