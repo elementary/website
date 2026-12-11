@@ -47,9 +47,14 @@ body {
 **************/
 
 a {
-  color: #08c;
-  fill: #08c;
+  color: #007dbc;
+  fill: #007dbc;
   text-decoration: none;
+}
+
+section.grey a {
+  color: #0079b6;
+  fill: #0079b6;
 }
 
 a:focus {
@@ -191,7 +196,8 @@ img.inline + div.inline {
   transition: transform 0.15s ease-in-out;
 }
 
-.read-more:hover::after {
+.read-more:hover::after,
+.read-more:focus::after {
   transform: translateX(3px);
 }
 
