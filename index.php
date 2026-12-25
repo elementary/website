@@ -92,7 +92,7 @@ include $template['alert'];
 
       <div class="section__showcase">
         <img class="bg" src="images/home/notebook.jpg" alt="Generic laptop computer" />
-        <img src="images/screenshots/desktop.jpg" alt="elementary OS 8 desktop" />
+        <img src="<?php echo $l10n->localizedImage('images/screenshots/desktop.jpg'); ?>" alt="elementary OS 8 desktop" />
       </div>
 
       <div class="section__detail grid">
@@ -153,7 +153,7 @@ include $template['alert'];
     </section>
     <section id="appcenter">
       <div class="app-display app-display--overflow">
-        <img class="app-display__image" src="images/screenshots/appcenter.png" width="1165" height="912" alt="elementary OS AppCenter home page"/>
+        <img class="app-display__image" src="<?php echo $l10n->localizedImage('images/screenshots/appcenter.png'); ?>" width="1165" height="912" alt="elementary OS AppCenter home page"/>
         <div class="app-display__description">
           <img src="images/thirdparty-icons/apps/128/io.elementary.appcenter.svg" alt="elementary AppCenter icon"/>
           <h2>Get it on <strong>AppCenter</strong></h2>
@@ -184,7 +184,7 @@ include $template['alert'];
         <div class="third">
           <figure class="pip">
             <div class="workspace">
-              <img class="window" src="images/screenshots/videos.png" width="1124" height="555" alt="Videos screenshot" />
+              <img class="window" src="<?php echo $l10n->localizedImage('images/screenshots/videos.png'); ?>" width="1124" height="555" alt="Videos screenshot" />
             </div>
           </figure>
           <h4>Picture-in-Picture</h4>
@@ -193,7 +193,7 @@ include $template['alert'];
         <div class="third">
           <figure class="dnd">
             <div class="workspace">
-              <img class="window" src="images/screenshots/code.png" width="1174" height="703" alt="Code screenshot" />
+              <img class="window" src="<?php echo $l10n->localizedImage('images/screenshots/code.png'); ?>" width="1174" height="703" alt="Code screenshot" />
               <div class="notification" type="notification">
                 <img src="images/thirdparty-icons/apps/16/io.elementary.mail.svg" />
               </div>
@@ -232,7 +232,7 @@ include $template['alert'];
         </div>
         <div class="showcase-tab" id="showcase-music">
           <div class="app-display">
-            <img class="app-display__image" src="images/screenshots/music.png" width="704" height="531" alt="Music screenshot" />
+            <img class="app-display__image" src="<?php echo $l10n->localizedImage('images/screenshots/music.png'); ?>" width="704" height="531" alt="Music screenshot" />
             <div class="app-display__description">
               <img src="images/thirdparty-icons/apps/64/music.svg" alt="Music icon" />
               <div>
@@ -244,7 +244,7 @@ include $template['alert'];
         </div>
         <div class="showcase-tab" id="showcase-epiphany">
           <div class="app-display">
-            <img class="app-display__image" src="images/screenshots/web.png" alt="Web screenshot" />
+            <img class="app-display__image" src="<?php echo $l10n->localizedImage('images/screenshots/web.png'); ?>" alt="Web screenshot" />
             <div class="app-display__description">
               <img src="images/thirdparty-icons/apps/64/web.svg" alt="Web icon" />
               <div>
@@ -256,7 +256,7 @@ include $template['alert'];
         </div>
         <div class="showcase-tab" id="showcase-mail">
           <div class="app-display">
-            <img class="app-display__image" src="images/screenshots/mail.png" width="1127" height="716" alt="Mail screenshot" />
+            <img class="app-display__image" src="<?php echo $l10n->localizedImage('images/screenshots/mail.png'); ?>" width="1127" height="716" alt="Mail screenshot" />
             <div class="app-display__description">
               <img src="images/thirdparty-icons/apps/64/mail.svg" alt="Mail icon" />
               <div>
@@ -268,7 +268,7 @@ include $template['alert'];
         </div>
         <div class="showcase-tab" id="showcase-photos">
           <div class="app-display">
-            <img class="app-display__image" src="images/screenshots/photos.png" width="1174" height="730" alt="Photos screenshot" />
+            <img class="app-display__image" src="<?php echo $l10n->localizedImage('images/screenshots/photos.png'); ?>" width="1174" height="730" alt="Photos screenshot" />
             <div class="app-display__description">
               <img src="images/thirdparty-icons/apps/64/photos.svg" alt="Photos icon" />
               <div>
@@ -280,7 +280,7 @@ include $template['alert'];
         </div>
         <div class="showcase-tab" id="showcase-videos">
           <div class="app-display">
-            <img class="app-display__image" src="images/screenshots/videos.png" width="1124" height="555" alt="Videos screenshot" />
+            <img class="app-display__image" src="<?php echo $l10n->localizedImage('images/screenshots/videos.png'); ?>" width="1124" height="555" alt="Videos screenshot" />
             <div class="app-display__description">
               <img src="images/thirdparty-icons/apps/64/videos.svg" alt="Videos icon" />
               <div>
@@ -292,7 +292,7 @@ include $template['alert'];
         </div>
         <div class="showcase-tab" id="showcase-calendar">
           <div class="app-display">
-            <img class="app-display__image" src="images/screenshots/calendar.png" width="1039" height="765" alt="Calendar screenshot" />
+            <img class="app-display__image" src="<?php echo $l10n->localizedImage('images/screenshots/calendar.png'); ?>" width="1039" height="765" alt="Calendar screenshot" />
             <div class="app-display__description">
               <img src="images/thirdparty-icons/apps/64/calendar.svg" alt="calendar icon" />
               <div>
@@ -304,7 +304,7 @@ include $template['alert'];
         </div>
         <div class="showcase-tab" id="showcase-files">
           <div class="app-display">
-            <img class="app-display__image" src="images/screenshots/files.png" width="924" height="608" alt="Files screenshot" />
+            <img class="app-display__image" src="<?php echo $l10n->localizedImage('images/screenshots/files.png'); ?>" width="924" height="608" alt="Files screenshot" />
             <div class="app-display__description">
               <img src="images/thirdparty-icons/apps/64/files.svg" alt="Files icon" />
               <div>
@@ -317,7 +317,7 @@ include $template['alert'];
         <div class="showcase-tab" id="showcase-terminal">
           <div class="app-display">
             <div class="app-display__image">
-              <img src="images/screenshots/terminal.png" width="789" height="557" alt="Terminal screenshot" />
+              <img src="<?php echo $l10n->localizedImage('images/screenshots/terminal.png'); ?>" width="789" height="557" alt="Terminal screenshot" />
             </div>
             <div class="app-display__description">
               <img src="images/thirdparty-icons/apps/64/terminal.svg" alt="Terminal icon" />
@@ -330,7 +330,7 @@ include $template['alert'];
         </div>
         <div class="showcase-tab" id="showcase-code">
           <div class="app-display">
-            <img class="app-display__image" src="images/screenshots/code.png" width="1182" height="703" alt="Code screenshot" />
+            <img class="app-display__image" src="<?php echo $l10n->localizedImage('images/screenshots/code.png'); ?>" width="1182" height="703" alt="Code screenshot" />
             <div class="app-display__description">
               <img src="images/thirdparty-icons/apps/64/code.svg" alt="Code icon" />
               <div>
@@ -342,7 +342,7 @@ include $template['alert'];
         </div>
         <div class="showcase-tab" id="showcase-camera">
           <div class="app-display">
-            <img class="app-display__image" src="images/screenshots/camera.png" width="704" height="544" alt="Camera screenshot" />
+            <img class="app-display__image" src="<?php echo $l10n->localizedImage('images/screenshots/camera.png'); ?>" width="704" height="544" alt="Camera screenshot" />
             <div class="app-display__description">
               <img src="images/thirdparty-icons/apps/64/camera.svg" alt="Camera icon" />
               <div>
@@ -357,7 +357,7 @@ include $template['alert'];
 
     <section id="parental-controls" class="grey">
       <div class="app-display app-display--overflow">
-        <img class="app-display__image" src="images/screenshots/screen-time-limits.png" width="892" height="659" alt="elementary OS Screen Time &amp; Limits"/>
+        <img class="app-display__image" src="<?php echo $l10n->localizedImage('images/screenshots/screen-time-limits.png'); ?>" width="892" height="659" alt="elementary OS Screen Time &amp; Limits"/>
         <div class="app-display__description">
           <h2>
             <img src="images/thirdparty-icons/apps/64/io.elementary.settings.screentime-limits.svg" alt="Icon of an adult holding the hand of a child"/>
@@ -395,7 +395,7 @@ include $template['alert'];
     </section>
     <section id="shortcuts" class="grey">
       <div class="app-display app-display--horizontal">
-        <img class="app-display__image" src="images/screenshots/shortcut-overlay.png" width="885" height="656" alt="elementary OS Keyboard Shortcuts"/>
+        <img class="app-display__image" src="<?php echo $l10n->localizedImage('images/screenshots/shortcut-overlay.png'); ?>" width="885" height="656" alt="elementary OS Keyboard Shortcuts"/>
         <div class="app-display__description">
           <h1>User Friendly. And Keyboard Friendly.</h1>
           <p>elementary OS is designed to be easy to understand and pick up as a new user. But that doesn’t mean it’s dumbed down; powerful, customizable keyboard shortcuts ensure you’ll stay productive whether it’s your first day or your thousandth.</p>
