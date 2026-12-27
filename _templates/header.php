@@ -7,6 +7,8 @@ $page['lang'] = $l10n->lang();
 if (!isset($page['lang'])) {
     $page['lang'] = 'en';
 }
+$language = explode('_', $page['lang'], 2)[0];
+$directionAttribute = in_array($language, ['ar', 'fa', 'he'], true) ? ' dir="rtl"' : '';
 
 $page['lang-root'] = $sitewide['root'];
 if ($page['lang'] != 'en') {
@@ -45,8 +47,8 @@ $l10n->beginHtmlTranslation();
 ?>
 
 <!doctype html>
-<!--[if IE]><html lang="<?php echo $page['lang']; ?>" class="ie-legacy"><![endif]-->
-<!--[if !IE]><!--><html lang="<?php echo $page['lang']; ?>"><!--<![endif]-->
+<!--[if IE]><html lang="<?php echo $page['lang']; ?>"<?php echo $directionAttribute; ?> class="ie-legacy"><![endif]-->
+<!--[if !IE]><!--><html lang="<?php echo $page['lang']; ?>"<?php echo $directionAttribute; ?>><!--<![endif]-->
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
