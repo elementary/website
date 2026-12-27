@@ -11,13 +11,10 @@ if (is_readable($Request['Directory']) ||
         // Header
         require_once $MDR['Core'].'/function.url_to_title.php';
         $page['title'] = url_to_title(basename($Request['Directory']));
+        $page['styles'][] = 'styles/docs-index.css';
         include $Templates['Header'];
-        echo '<div class="row docs-index">';
-        require_once $MDR['Core'].'/function.url_to_title.php';
-        $Title = url_to_title($Request['Trimmed']);
-        if (!empty($Title)) {
-            echo '<h2>'.$Title.'</h2>';
-        }
+        echo '<main class="row docs-index" aria-labelledby="docs-index-title">';
+        echo '<h1 id="docs-index-title" data-l10n-off>'.htmlspecialchars($page['title']).'</h1>';
 
         // Find Suitable Files
         require_once $MDR['Core'].'/function.find_files.php';
@@ -30,14 +27,19 @@ if (is_readable($Request['Directory']) ||
         // List suitable files, or error accordingly.
         if (empty($Files)) {
             // Don't 404, because the directory does exist.
-            echo '<h3>'.$Lang['en']['NO_FILES_IN_DIRECTORY'].'</h3>';
+            echo '<p>'.$Lang['en']['NO_FILES_IN_DIRECTORY'].'</p>';
         } else {
+            $Summaries = array(
+                '/docs/code' => 'Find links to the developer reference and contributor guide.',
+                '/docs/installation' => 'Check system requirements, prepare an installer, and install elementary OS.',
+                '/docs/learning-the-basics' => 'Learn to navigate the desktop, windows, and workspaces.',
+            );
             require_once $MDR['Core'].'/function.list_files.php';
-            echo List_Files($Files);
+            echo List_Files($Files, true, false, $Summaries);
         }
 
         // Footer
-        echo '</div>';
+        echo '</main>';
         include $Templates['Footer'];
     } else {
         // Render the file
