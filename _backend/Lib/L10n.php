@@ -19,6 +19,14 @@ class L10n
     public static $directory = __DIR__ . '/../../_lang';
 
     /**
+     * imagesDirectory
+     * The directory that holds the built images served to visitors
+     *
+     * @var string
+     */
+    public static $imagesDirectory = __DIR__ . '/../../images';
+
+    /**
      * blacklistedPages
      * A list of basic regex functions used for black listing translatble pages
      *
@@ -211,6 +219,58 @@ class L10n
     public function langDir($lang)
     {
         return static::languageDirectory($lang);
+    }
+
+    /**
+     * localizedImage
+     * Returns the path to a localized version of an image when one exists
+     * for the current language, inserting the language code after the
+     * image category: images/screenshots/desktop.jpg becomes
+     * images/screenshots/fr/desktop.jpg on a French page. Falls back to
+     * the base language (pt_BR to pt) and then to the original path, so
+     * languages without a localized screenshot keep the English one.
+     *
+     * @param  string $path Image path starting with images/
+     * @param  string $lang Language code, defaults to the page language
+     * @return string       Image path to use for this language
+     */
+    public function localizedImage($path, $lang = null)
+    {
+        if (empty($lang)) {
+            $lang = $this->lang;
+        }
+
+        if (!is_string($path) || strpos($path, 'images/') !== 0 || strpos($path, '..') !== false) {
+            return $path;
+        }
+
+        $candidates = array($lang);
+        $baseLang = explode('_', $lang)[0];
+        if ($baseLang !== $lang) {
+            $candidates[] = $baseLang;
+        }
+
+        foreach ($candidates as $candidate) {
+            if ($candidate === 'en' || !$this->isLang($candidate)) {
+                continue;
+            }
+
+            $categoryEnd = strpos($path, '/', strlen('images/'));
+            if ($categoryEnd !== false) {
+                $localized = substr($path, 0, $categoryEnd + 1) . $candidate . '/' .
+                    substr($path, $categoryEnd + 1);
+            } else {
+                $localized = 'images/' . $candidate . '/' . substr($path, strlen('images/'));
+            }
+
+            $localizedFile = static::$imagesDirectory . '/' .
+                substr($localized, strlen('images/'));
+            if (is_file($localizedFile)) {
+                return $localized;
+            }
+        }
+
+        return $path;
     }
 
     public function isLang($lang)

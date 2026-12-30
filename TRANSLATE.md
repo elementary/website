@@ -61,6 +61,19 @@ Alternatively, you can add the `data-l10n-off` attribute to a tag:
 <p data-l10n-off="1">I'm ignored.</p>
 ```
 
+## Localized screenshots
+
+Screenshots show the operating system interface, so the English captures do not make sense on a page in another language. Pages pass screenshot paths through `L10n::localizedImage()`, which serves a localized capture when one exists for the page language and falls back to the base language (for example `pt` for `pt_BR`) and then to the original English image.
+
+To add a localized screenshot, capture the same screen in that language and place it next to the English source with the same filename, inside a folder named after the language code:
+
+```
+_images/screenshots/desktop.jpg      (English, existing)
+_images/screenshots/fr/desktop.jpg   (French version of the same screenshot)
+```
+
+Run `npm run build` so the optimized copy is generated under `images/screenshots/fr/desktop.jpg`. No code change is needed: the French page will pick the French capture up automatically, and languages without a localized capture keep showing the English one.
+
 ## Adding a new language to the list on the website
 
 The list of available languages is hard-coded in [`_backend/Lib/L10n.php`](https://github.com/elementary/website/blob/main/_backend/Lib/L10n.php). If a new language is complete, you can add it by appending it to the list. Languages are sorted by index (see [ISO 639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)) and are localized.

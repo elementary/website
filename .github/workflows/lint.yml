@@ -37,6 +37,8 @@ jobs:
             command: php ./_tests/language-routing.php
           - label: HTML translation
             command: php ./_tests/html-translation.php
+          - label: Localized images
+            command: php ./_tests/localized-image.php
 
     steps:
       - name: Checkout
