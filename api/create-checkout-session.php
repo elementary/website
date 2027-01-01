@@ -38,6 +38,11 @@ if (isset($_POST['amount'])) {
         'mode' => 'payment',
         'success_url' => "$protocol$_SERVER[HTTP_HOST]$sitewide[root]?checkout_session_id={CHECKOUT_SESSION_ID}",
         'cancel_url' => "$protocol$_SERVER[HTTP_HOST]$sitewide[root]?checkout_session_id={CHECKOUT_SESSION_ID}",
+
+        // Ask for 3D Secure wherever the card supports it, so fraud liability usually moves to the card issuer.
+        'payment_method_options' => [
+            'card' => ['request_three_d_secure' => 'any'],
+        ],
     ]);
 
     header("HTTP/1.1 303 See Other");
