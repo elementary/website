@@ -9,8 +9,17 @@ $stripe = new \Stripe\StripeClient([
 ]);
 
 if (isset($_POST['amount'])) {
-    $amount = intval($_POST['amount']);
-    $description = $_POST['description'];
+    $amount = is_scalar($_POST['amount']) ? intval($_POST['amount']) : 0;
+
+    // Matches paymentMinimum in _scripts/pages/download.js
+    if ($amount < 100) {
+        http_response_code(400);
+        header('Content-Type: text/plain; charset=utf-8');
+        die('The minimum payment is $1.');
+    }
+
+    // Never take this from the request, or anyone can create a Checkout page under our name.
+    $description = $config['release_title'] . ' ' . $config['release_version'];
 
     if (isset($_SERVER['HTTPS']) &&
         ($_SERVER['HTTPS'] == 'on' || $_SERVER['HTTPS'] == 1) ||
@@ -36,6 +45,8 @@ if (isset($_POST['amount'])) {
         ],
 
         'mode' => 'payment',
+        // Shortest lifetime Stripe allows (30 minutes) plus a minute for clock drift. The default is 24 hours.
+        'expires_at' => time() + 31 * 60,
         'success_url' => "$protocol$_SERVER[HTTP_HOST]$sitewide[root]?checkout_session_id={CHECKOUT_SESSION_ID}",
         'cancel_url' => "$protocol$_SERVER[HTTP_HOST]$sitewide[root]?checkout_session_id={CHECKOUT_SESSION_ID}",
     ]);
