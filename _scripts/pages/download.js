@@ -97,6 +97,30 @@ Promise.all([config, jQuery, openDownloadOverlay]).then(([config, $, openDownloa
         $('#choice-buttons input').on('input', updateDownloadButton)
         updateDownloadButton()
 
+        // ACTION: submitPayment: Submit the payment form, once Turnstile (if enabled) has issued a token.
+        let paymentPending = false
+        const submitPayment = function () {
+            const token = $('#payment-form [name="cf-turnstile-response"]')
+            // If Turnstile failed or did not load, submit anyway and let the server explain.
+            if (token.length && !token.val() && !window.turnstileFailed) {
+                paymentPending = true
+                return
+            }
+            paymentPending = false
+            $('#payment-form').submit()
+        }
+        // Sent by the Turnstile callbacks in index.php, on both success and failure.
+        window.addEventListener('turnstile', function () {
+            if (paymentPending) submitPayment()
+        })
+        // Tokens are single use, so get a new one if the visitor comes back from Stripe.
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted && window.turnstile) {
+                window.turnstileFailed = false
+                window.turnstile.reset()
+            }
+        })
+
         // ACTION: #download.click: Either initiate a payment or open the download modal.
         $('#download').click(function (event) {
             event.preventDefault()
@@ -121,11 +145,12 @@ Promise.all([config, jQuery, openDownloadOverlay]).then(([config, $, openDownloa
                         Action: 'Skipped'
                     }
                 })
+                paymentPending = false
                 // Open the Download modal immediately.
                 openDownloadOverlay()
             // Paid download
             } else {
-                $('#payment-form').submit()
+                submitPayment()
             }
         })
 

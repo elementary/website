@@ -119,7 +119,23 @@ include $template['alert'];
               <form id="payment-form" action="<?php echo $sitewide['root']?>api/create-checkout-session" method="POST">
                 <button type="submit" id="download" class="suggested-action"><?php echo ($already_paid) ? "Download elementary OS" : "Purchase elementary OS"; ?></button>
                 <input type="hidden" name="amount" id="hidden-amount" value="2000"/>
-                <input type="hidden" name="description" value="<?php echo ($config['release_title'] . ' ' . $config['release_version']); ?>"/>
+                <?php if (!empty($config['turnstile_sitekey']) && !empty($config['turnstile_secret'])) { ?>
+                <div class="cf-turnstile" data-sitekey="<?php echo $config['turnstile_sitekey']; ?>" data-action="checkout" data-appearance="interaction-only" data-callback="onTurnstileToken" data-error-callback="onTurnstileError" data-unsupported-callback="onTurnstileError"></div>
+                <script>
+                    // Defined here because Turnstile can finish before download.js has loaded.
+                    window.onTurnstileToken = function () {
+                        window.turnstileFailed = false
+                        window.dispatchEvent(new Event('turnstile'))
+                    }
+                    window.onTurnstileError = function (code) {
+                        console.warn('Turnstile failed', code)
+                        window.turnstileFailed = true
+                        window.dispatchEvent(new Event('turnstile'))
+                        return true
+                    }
+                </script>
+                <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+                <?php } ?>
               </form>
               <p class="small-label">
                 <span data-l10n-off="1">elementary OS <?php echo $config['release_version'] . ' ' . $config['release_title']; ?> (<?php echo $config['release_size']; ?>)</span><br>
