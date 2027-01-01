@@ -81,6 +81,7 @@ include $template['alert'];
         <div>
             <a class="button sub-item" href="https://launchpad.net/bamf" target="_blank" rel="noopener"><span>BAMF</span></a>
             <a class="button sub-item" href="https://launchpad.net" target="_blank" rel="noopener"><span>Launchpad</span></a>
+            <a class="button sub-item" href="https://github.com/ubuntu/lightdm" target="_blank" rel="noopener"><span>LightDM</span></a>
         </div>
     </div>
     <div class="platform-item third" id="gtk">
@@ -90,9 +91,9 @@ include $template['alert'];
             <p class="oss-subtitle">User Interface Toolkit</p>
         </a>
         <div>
-            <a class="button sub-item" href="https://wiki.gnome.org/Accessibility" target="_blank" rel="noopener"><span>ATK</span></a>
+            <a class="button sub-item" href="https://www.gtk.org/docs/architecture/glib" target="_blank" rel="noopener"><span>GLib</span></a>
             <a class="button sub-item" href="https://www.gtk.org/" target="_blank" rel="noopener"><span>GTK</span></a>
-            <a class="button sub-item" href="http://www.pango.org/" target="_blank" rel="noopener"><span>Pango</span></a>
+            <a class="button sub-item" href="https://www.gtk.org/docs/architecture/pango" target="_blank" rel="noopener"><span>Pango</span></a>
             <a class="button sub-item" href="https://cairographics.org/" target="_blank" rel="noopener"><span>Cairo</span></a>
         </div>
     </div>
@@ -103,38 +104,36 @@ include $template['alert'];
             <p class="oss-subtitle">Desktop Libraries</p>
         </a>
         <div>
-            <a class="button sub-item" href="https://wiki.gnome.org/Projects/dconf" target="_blank" rel="noopener"><span>dconf</span></a>
-            <a class="button sub-item" href="https://wiki.gnome.org/Projects/GLib" target="_blank" rel="noopener"><span>GLib</span></a>
-            <a class="button sub-item" href="https://wiki.gnome.org/Projects/PolicyKit" target="_blank" rel="noopener"><span>PolicyKit</span></a>
-            <a class="button sub-item" href="https://wiki.gnome.org/Projects/Vala" target="_blank" rel="noopener"><span>Vala</span></a>
+            <a class="button sub-item" href="https://developer.gnome.org/documentation/guidelines/accessibility.html" target="_blank" rel="noopener"><span>Accessibility</span></a>
+            <a class="button sub-item" href="https://gitlab.gnome.org/GNOME/dconf" target="_blank" rel="noopener"><span>dconf</span></a>
+            <a class="button sub-item" href="https://vala.dev/" target="_blank" rel="noopener"><span>Vala</span></a>
         </div>
     </div>
     <div class="platform-item two-thirds" id="fdo">
         <a href="https://freedesktop.org/" target="_blank" rel="noopener">
             <img class="oss-logo" src="images/open-source/freedesktop.svg" alt="FreeDesktop">
             <h3 class="oss-title">FreeDesktop.org</h3>
-            <p class="oss-subtitle">Base Technology</p>
+            <p class="oss-subtitle">Cross-Desktop Shared Technology Initiative</p>
         </a>
         <div>
             <a class="button sub-item" href="https://www.freedesktop.org/wiki/Software/dbus/" target="_blank" rel="noopener"><span>D-Bus</span></a>
             <a class="button sub-item" href="https://flatpak.org" target="_blank" rel="noopener"><span>Flatpak</span></a>
             <a class="button sub-item" href="https://gitlab.freedesktop.org/geoclue/geoclue/wikis/home" target="_blank" rel="noopener"><span>GeoClue</span></a>
             <a class="button sub-item" href="https://gstreamer.freedesktop.org/" target="_blank" rel="noopener"><span>GStreamer</span></a>
-            <a class="button sub-item" href="https://www.freedesktop.org/wiki/Software/libinput/" target="_blank" rel="noopener"><span>libinput</span></a>
-            <a class="button sub-item" href="https://www.freedesktop.org/wiki/Software/LightDM/" target="_blank" rel="noopener"><span>LightDM</span></a>
+            <a class="button sub-item" href="https://wayland.freedesktop.org/libinput/doc/latest/" target="_blank" rel="noopener"><span>libinput</span></a>
             <a class="button sub-item" href="https://www.freedesktop.org/wiki/Software/PulseAudio/" target="_blank" rel="noopener"><span>PulseAudio</span></a>
-            <a class="button sub-item" href="https://www.freedesktop.org/wiki/Software/systemd/" target="_blank" rel="noopener"><span>systemd</span></a>
+            <a class="button sub-item" href="https://wayland.freedesktop.org/" target="_blank" rel="noopener"><span>Wayland</span></a>
         </div>
     </div>
-    <div class="platform-item third" id="xorg">
-        <a href="https://x.org/" target="_blank" rel="noopener">
-            <img class="oss-logo" src="images/open-source/xorg.svg" alt="X.Org">
-            <h3 class="oss-title">X.Org</h3>
-            <p class="oss-subtitle">Display Server &amp; Windowing System</p>
-        </a>
+    <div class="platform-item third" id="other">
         <div>
-            <a class="button sub-item" href="https://www.x.org/" target="_blank" rel="noopener"><span>X11</span></a>
-            <a class="button sub-item" href="https://www.x.org/wiki/XServer/" target="_blank" rel="noopener"><span>XServer</span></a>
+            <img class="oss-logo" src="images/open-source/other.svg" alt="Third party">
+            <h3 class="oss-title">Other Foundations</h3>
+            <p class="oss-subtitle">Other Base Technology</p>
+        </div>
+        <div>
+            <a class="button sub-item" href="https://github.com/polkit-org/polkit" target="_blank" rel="noopener"><span>polkit</span></a>
+            <a class="button sub-item" href="https://systemd.io/" target="_blank" rel="noopener"><span>systemd</span></a>
         </div>
     </div>
     <div class="platform-item half" id="gnu">
